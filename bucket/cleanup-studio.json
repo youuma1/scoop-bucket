@@ -1,0 +1,47 @@
+{
+    "version": "1.5.1",
+    "description": "Windows Disk & AI Model Analyzer with HiDPI treemap, reversible quarantine, and Tweaks 2.0 (portable, no admin, zero telemetry)",
+    "homepage": "https://github.com/youuma1/cleanup-studio",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/youuma1/cleanup-studio/releases/download/v1.5.1/Standalone-x64.zip",
+            "hash": "530bb99f6f1046d0babb64adec56c374a733d8f5e13c8b3d8297a3fb2e2e5da1"
+        },
+        "arm64": {
+            "url": "https://github.com/youuma1/cleanup-studio/releases/download/v1.5.1/Standalone-arm64.zip",
+            "hash": "df0b32f0066c1777fc5123b27640ca82f2ed9065efa1676f7dfadf3e98ece74e"
+        }
+    },
+    "bin": [
+        [
+            "Cleanup Studio.exe",
+            "cleanup-studio"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Cleanup Studio.exe",
+            "Cleanup Studio"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/youuma1/cleanup-studio/releases/download/v$version/Standalone-x64.zip",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt",
+                    "regex": "$sha256\\s+Standalone-x64\\.zip"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/youuma1/cleanup-studio/releases/download/v$version/Standalone-arm64.zip",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt",
+                    "regex": "$sha256\\s+Standalone-arm64\\.zip"
+                }
+            }
+        }
+    }
+}

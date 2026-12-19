@@ -1,42 +1,33 @@
-# Scoop Bucket Template
+# Cleanup Studio — Windows Disk & AI Model Analyzer
 
-<!-- Uncomment the following line after replacing placeholders -->
-<!-- [![Tests](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml) [![Excavator](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml) -->
+[![Tests](https://github.com/youuma1/scoop-bucket/actions/workflows/ci.yml/badge.svg)](https://github.com/youuma1/scoop-bucket/actions/workflows/ci.yml)
+[![Excavator](https://github.com/youuma1/scoop-bucket/actions/workflows/excavator.yml/badge.svg)](https://github.com/youuma1/scoop-bucket/actions/workflows/excavator.yml)
 
-Template bucket for [Scoop](https://scoop.sh), the Windows command-line installer.
+Official [Scoop](https://scoop.sh) bucket for [Cleanup Studio](https://github.com/youuma1/cleanup-studio) ([website](https://youuma1.github.io/cleanup-studio/)): a portable Windows Disk & AI Model Analyzer that runs without administrator privileges and collects zero telemetry.
 
-## How do I use this template?
+## Installation
 
-1. Generate your own copy of this repository with the "Use this template"
-   button.
-2. Allow all GitHub Actions:
-   - Navigate to `Settings` - `Actions` - `General` - `Actions permissions`.
-   - Select `Allow all actions and reusable workflows`.
-   - Then `Save`.
-3. Workflow permissions:
-   - Navigate to `Settings` - `Actions` - `General` - `Workflow permissions`.
-   - Ensure `Read repository contents and packages permissions` is selected.
-   - Then `Save`.
-4. Document the bucket in `README.md`.
-5. Replace the placeholder repository string in `bin/auto-pr.ps1`.
-6. Create new manifests by copying `bucket/app-name.json.template` to
-   `bucket/<app-name>.json`.
-7. Commit and push changes.
-8. If you'd like your bucket to be indexed on `https://scoop.sh`, add the
-   topic `scoop-bucket` to your repository.
-
-## How do I install these manifests?
-
-After manifests have been committed and pushed, run the following:
-
-```pwsh
-scoop bucket add <bucketname> https://github.com/<username>/<bucketname>
-scoop install <bucketname>/<manifestname>
+```powershell
+scoop bucket add youuma1 https://github.com/youuma1/scoop-bucket
+scoop install cleanup-studio
 ```
 
-## How do I contribute new manifests?
+The manifest installs the self-contained `Standalone` build (`x64` or `ARM64`), creates the `cleanup-studio` CLI shim, and adds a `Cleanup Studio` Start Menu shortcut.
 
-To make a new manifest contribution, please read the [Contributing
-Guide](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md)
-and [App Manifests](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests)
-wiki page.
+## Verifying archive authenticity
+
+The release binaries are **not** Windows Authenticode-signed. Before running or trusting an archive outside Scoop, verify its integrity and GitHub Actions build provenance:
+
+1. Compare the archive's SHA-256 hash against the official `SHA256SUMS.txt` attached to the release:
+
+   ```powershell
+   Get-FileHash -Algorithm SHA256 .\Standalone-x64.zip
+   ```
+
+2. Verify build provenance with GitHub Artifact Attestations (requires [GitHub CLI](https://cli.github.com/)):
+
+   ```powershell
+   gh attestation verify .\Standalone-x64.zip -R youuma1/cleanup-studio --signer-workflow youuma1/cleanup-studio/.github/workflows/release.yml
+   ```
+
+   Attestations confirm that the archive was built by the official release workflow in `youuma1/cleanup-studio`; they do not provide Windows Authenticode signing.
