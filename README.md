@@ -2,8 +2,9 @@
 
 [![Tests](https://github.com/youuma1/scoop-bucket/actions/workflows/ci.yml/badge.svg)](https://github.com/youuma1/scoop-bucket/actions/workflows/ci.yml)
 [![Excavator](https://github.com/youuma1/scoop-bucket/actions/workflows/excavator.yml/badge.svg)](https://github.com/youuma1/scoop-bucket/actions/workflows/excavator.yml)
+[![Latest Release](https://img.shields.io/github/v/release/youuma1/cleanup-studio?label=release)](https://github.com/youuma1/cleanup-studio/releases/latest)
 
-Official [Scoop](https://scoop.sh) bucket for [Cleanup Studio](https://github.com/youuma1/cleanup-studio) ([website](https://youuma1.github.io/cleanup-studio/)): a portable Windows Disk & AI Model Analyzer that runs without administrator privileges and collects zero telemetry.
+Official [Scoop](https://scoop.sh) bucket for [Cleanup Studio](https://github.com/youuma1/cleanup-studio) ([website](https://youuma1.github.io/cleanup-studio/) · [interactive demo](https://youuma1.github.io/cleanup-studio/demo/) · [v1.8.0 release](https://github.com/youuma1/cleanup-studio/releases/tag/v1.8.0)): a portable Windows Disk & AI Model Analyzer that runs without administrator privileges and collects zero telemetry.
 
 ## Installation
 
@@ -12,7 +13,7 @@ scoop bucket add youuma1 https://github.com/youuma1/scoop-bucket
 scoop install cleanup-studio
 ```
 
-The manifest installs the self-contained `Standalone` build (`x64` or `ARM64`), creates the `cleanup-studio` CLI shim, and adds a `Cleanup Studio` Start Menu shortcut.
+The manifest installs the self-contained `Standalone` build (`x64` or `ARM64`, currently `v1.8.0`), creates the `cleanup-studio` CLI shim, and adds a `Cleanup Studio` Start Menu shortcut.
 
 ## Verifying archive authenticity
 
